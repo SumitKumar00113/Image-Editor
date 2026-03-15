@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ImageLab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="theme.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-icon"><i class="ri-image-edit-line"></i></span>
+            <div>
+                <p class="eyebrow">Creative Suite</p>
+                <h1>ImageLab</h1>
+            </div>
+        </div>
+        <div class="header-actions">
+            <label class="btn btn-primary" for="image-input">
+                <i class="ri-upload-2-line"></i>
+                <span>Upload Image</span>
+            </label>
+            <button id="reset-btn" class="btn btn-muted" type="button">
+                <i class="ri-restart-line"></i>
+                <span>Reset</span>
+            </button>
+            <button id="download-btn" class="btn btn-success" type="button">
+                <i class="ri-download-2-line"></i>
+                <span>Download</span>
+            </button>
+            <input type="file" id="image-input" accept="image/*" hidden>
+        </div>
+    </header>
+
+    <main class="app-shell">
+        <aside class="panel left-panel">
+            <section class="panel-section">
+                <div class="section-heading">
+                    <p class="section-kicker">Quick Looks</p>
+                    <h2>Presets</h2>
+                </div>
+                <div class="preset-list">
+                    <button class="preset-btn active" type="button" data-preset="normal">Normal</button>
+                    <button class="preset-btn" type="button" data-preset="vintage">Vintage</button>
+                    <button class="preset-btn" type="button" data-preset="warm">Warm</button>
+                    <button class="preset-btn" type="button" data-preset="cool">Cool</button>
+                    <button class="preset-btn" type="button" data-preset="bw">Black & White</button>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <div class="section-heading">
+                    <p class="section-kicker">Import</p>
+                    <h2>Drag & Drop</h2>
+                </div>
+                <label class="dropzone" for="image-input" id="dropzone">
+                    <i class="ri-drag-drop-line"></i>
+                    <strong>Drag image here</strong>
+                    <span>or click to upload a JPG, PNG, or WebP</span>
+                </label>
+            </section>
+
+            <section class="panel-section">
+                <div class="section-heading">
+                    <p class="section-kicker">Preview</p>
+                    <h2>Compare</h2>
+                </div>
+                <button id="toggle-original-btn" class="segmented-toggle" type="button" aria-pressed="false">
+                    <span>Before</span>
+                    <span>After</span>
+                </button>
+            </section>
+        </aside>
+
+        <section class="workspace">
+            <div class="workspace-topbar">
+                <div>
+                    <p class="section-kicker">Canvas</p>
+                    <h2>Image Preview</h2>
+                </div>
+                <div class="zoom-control">
+                    <label for="zoom-slider">Zoom</label>
+                    <input id="zoom-slider" type="range" min="50" max="200" value="100">
+                    <span id="zoom-value">100%</span>
+                </div>
+            </div>
+
+            <div class="canvas-stage">
+                <div class="canvas-card">
+                    <div class="canvas-toolbar">
+                        <span class="status-pill">Editor View</span>
+                        <span class="canvas-meta">Checkerboard preview background</span>
+                    </div>
+                    <div class="canvas-viewport" id="canvas-viewport">
+                        <div class="image-placeholder">
+                            <i class="ri-image-fill"></i>
+                            <p>No image selected</p>
+                            <span>Upload from the header or drop an image on the left panel.</span>
+                        </div>
+                        <canvas id="image-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="panel right-panel">
+            <div class="section-heading">
+                <p class="section-kicker">Adjustments</p>
+                <h2>Filters</h2>
+            </div>
+            <div class="filters"></div>
+        </aside>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
